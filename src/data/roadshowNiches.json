@@ -1,0 +1,12 @@
+{
+  "Real Estate": {
+    "title": "Real Estate Road Show Van",
+    "desc": "A dedicated LED-branded van built for real estate promotions — project visuals, site-visit call-to-actions, and live announcements taken straight into target residential neighborhoods and upcoming project zones.",
+    "asset": "roadshow-van-real-estate.png"
+  },
+  "Vehicle": {
+    "title": "Vehicle Brand Road Show Van",
+    "desc": "A branded touring van tailored for automobile and two-wheeler launches — full-wrap vehicle graphics, LED screens for spec highlights, and an MC-led experience that follows dealership and test-drive routes.",
+    "asset": "roadshow-van-vehicle-brand.png"
+  }
+}
