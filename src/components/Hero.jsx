@@ -38,8 +38,8 @@ export default function Hero() {
             <p className="text-[11px] text-gray-500 mt-1 tracking-wide uppercase">Media Formats</p>
           </div>
           <div className="px-6">
-            <p className="text-4xl font-extrabold text-white">20</p>
-            <p className="text-[11px] text-gray-500 mt-1 tracking-wide uppercase">Years on the Road</p>
+            <p className="text-4xl font-extrabold text-white">2</p>
+            <p className="text-[11px] text-gray-500 mt-1 tracking-wide uppercase">Decades Experience</p>
           </div>
           <div className="pl-6">
             <p className="text-4xl font-extrabold text-white">70+</p>
