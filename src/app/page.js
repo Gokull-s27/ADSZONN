@@ -12,6 +12,7 @@ import Footer from "@/components/Footer";
 import { getPortfolioItems } from "@/lib/getPortfolioItems";
 import { getCustomerLogos } from "@/lib/getCustomerLogos";
 import { site } from "@/content/site";
+import FAQ from "@/components/FAQ";
 
 // Structured data: a machine-readable "business card" for Google and AI tools
 const jsonLd = {
@@ -61,6 +62,10 @@ export default function Home() {
         <WhyUs />
         <ProcessSection />
         <CustomerLogos logos={logos} />
+        <ContactForm />
+        
+        <CustomerLogos logos={logos} />
+        <FAQ />
         <ContactForm />
       </main>
       <Footer />
