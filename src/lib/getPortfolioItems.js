@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-// Folder name (inside public/assets/portfolio/) -> display category label
+// Folder name (inside public/assets/portfolio/) -> label shown on the site
 const CATEGORY_FOLDERS = {
   billboard: "Billboard",
   "temporary-boards": "Temporary Boards",
@@ -11,6 +11,8 @@ const CATEGORY_FOLDERS = {
   "roadshow-vans": "Road Show Vans",
 };
 
+const IMAGE_EXT = /\.(png|jpe?g|webp|avif)$/i;
+
 function toTitleCase(str) {
   return str
     .replace(/[-_]+/g, " ")
@@ -18,18 +20,19 @@ function toTitleCase(str) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-// "streatkt-road--chennai.png" -> { title: "Streatkt Road", location: "Chennai" }
+// "01-omr-hoarding--chennai.jpg" -> { order: 1, title: "Omr Hoarding", location: "Chennai" }
 function parseFilename(filename) {
-  const ext = path.extname(filename);
-  const base = filename.slice(0, -ext.length);
-  const [titlePart, locationPart] = base.split("--");
+  const base = filename.replace(/\.[^.]+$/, "");          // remove .jpg
+  const match = base.match(/^(\d+)-(.*)$/);               // optional "01-" at the start
+  const order = match ? Number(match[1]) : 999;
+  const rest = match ? match[2] : base;
+  const [titlePart, locationPart] = rest.split("--");
   return {
-    title: toTitleCase(titlePart || base),
+    order,
+    title: toTitleCase(titlePart || rest),
     location: locationPart ? toTitleCase(locationPart) : "",
   };
 }
-
-const IMAGE_EXT = /\.(png|jpe?g|webp|avif)$/i;
 
 export function getPortfolioItems() {
   const baseDir = path.join(process.cwd(), "public", "assets", "portfolio");
@@ -39,18 +42,21 @@ export function getPortfolioItems() {
     const dirPath = path.join(baseDir, folder);
     if (!fs.existsSync(dirPath)) continue;
 
-    const files = fs.readdirSync(dirPath).filter((f) => IMAGE_EXT.test(f));
-
-    for (const file of files) {
-      const { title, location } = parseFilename(file);
+    for (const file of fs.readdirSync(dirPath)) {
+      if (!IMAGE_EXT.test(file)) continue;
+      const { order, title, location } = parseFilename(file);
       items.push({
+        order,
         title,
         sub: location ? `${location} • ${categoryLabel}` : categoryLabel,
         category: categoryLabel,
         image: `${folder}/${file}`,
+        // Description for Google, AI and screen readers
+        alt: `${title}${location ? `, ${location}` : ""}, ${categoryLabel} by Adszonn`,
       });
     }
   }
 
-  return items;
+  // Numbered photos first (01, 02…), then the rest alphabetically
+  return items.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
