@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-8 overflow-hidden bg-black">
@@ -34,7 +35,7 @@ export default function Hero() {
 
         <div className="animate-fade-up grid grid-cols-3 max-w-lg mt-16 divide-x divide-white/10" style={{ animationDelay: "0.45s" }}>
           <div className="pr-6">
-            <p className="text-4xl font-extrabold text-white">6</p>
+            <p className="text-4xl font-extrabold text-white">{site.formats}</p>
             <p className="text-[11px] text-gray-500 mt-1 tracking-wide uppercase">Media Formats</p>
           </div>
           <div className="px-6">
