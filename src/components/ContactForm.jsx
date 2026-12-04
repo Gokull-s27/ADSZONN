@@ -4,20 +4,28 @@ import { useActionState } from "react";
 import { submitEnquiry } from "@/app/actions";
 import { site } from "@/content/site";
 
-const SERVICES = [
-  "Billboards",
-  "Temporary Boards",
-  "Look Walkers",
-  "Direction Boards",
-  "Auto Branding",
-  "Road Show Vans",
-];
-
 const inputClass =
-  "w-full mt-1.5 px-4 py-3 rounded-xl bg-gray-100 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500";
+  "w-full mt-1.5 px-4 py-3 rounded-xl bg-gray-100 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-600";
 
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(submitEnquiry, { ok: false });
+
+  const errors = state.errors ?? {};
+  const values = state.values ?? {};
+
+  // Small helper: props shared by every field
+  const field = (name) => ({
+    id: name,
+    name,
+    defaultValue: values[name] ?? "",
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+
+  const errorText = (name) =>
+    errors[name] ? (
+      <p id={`${name}-error`} className="mt-1 text-xs text-red-600">{errors[name]}</p>
+    ) : null;
 
   return (
     <section id="contact" className="px-6 md:px-8 py-24 bg-ink-900/40">
@@ -74,67 +82,91 @@ export default function ContactForm() {
           </div>
         </div>
 
-        {/* Right side: the form */}
-        <form
-          action={formAction}
-          className="bg-white rounded-3xl p-8 shadow-2xl flex flex-col gap-4 text-ink-950"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="name" className="text-xs font-bold text-ink-950">Name</label>
-              <input id="name" name="name" type="text" required autoComplete="name"
-                className={inputClass} placeholder="Your name" />
-            </div>
-            <div>
-              <label htmlFor="email" className="text-xs font-bold text-ink-950">Email</label>
-              <input id="email" name="email" type="email" required autoComplete="email"
-                className={inputClass} placeholder="you@company.com" />
-            </div>
+        {/* Right side: the form, or a thank-you message once sent */}
+        {state.ok ? (
+          <div role="status" className="bg-white rounded-3xl p-8 shadow-2xl text-ink-950 flex flex-col justify-center">
+            <h3 className="font-display font-black text-2xl">Thanks, we&apos;ve got your enquiry.</h3>
+            <p className="text-gray-600 mt-3">We&apos;ll get back to you within 24 hours.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="phone" className="text-xs font-bold text-ink-950">Phone</label>
-              <input id="phone" name="phone" type="tel" required autoComplete="tel"
-                className={inputClass} placeholder="+91 00000 00000" />
-            </div>
-            <div>
-              <label htmlFor="company" className="text-xs font-bold text-ink-950">Company</label>
-              <input id="company" name="company" type="text" autoComplete="organization"
-                className={inputClass} placeholder="Company name" />
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="service" className="text-xs font-bold text-ink-950">Service Interested In</label>
-            <select id="service" name="service" defaultValue="" className={`${inputClass} text-gray-700`}>
-              <option value="">Not sure yet</option>
-              {SERVICES.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="message" className="text-xs font-bold text-ink-950">Message</label>
-            <textarea id="message" name="message" rows={3} className={inputClass}
-              placeholder="Tell us about your campaign — locations, duration, budget..." />
-          </div>
-
-          <button
-            type="submit"
-            disabled={pending}
-            className="w-full bg-brand-500 text-white py-3 rounded-xl font-semibold shadow-md flex justify-center items-center gap-2 hover:bg-brand-600 transition-all disabled:opacity-60"
+        ) : (
+          <form
+            action={formAction}
+            noValidate
+            // key makes React rebuild the form with the returned values after an error
+            key={JSON.stringify(values)}
+            className="relative bg-white rounded-3xl p-8 shadow-2xl flex flex-col gap-4 text-ink-950"
           >
-            {pending ? "Sending…" : "Send Inquiry"}
-          </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="name" className="text-xs font-bold">Name</label>
+                <input {...field("name")} type="text" autoComplete="name" maxLength={80}
+                  className={inputClass} placeholder="Your name" />
+                {errorText("name")}
+              </div>
+              <div>
+                <label htmlFor="email" className="text-xs font-bold">Email</label>
+                <input {...field("email")} type="email" autoComplete="email" maxLength={254}
+                  className={inputClass} placeholder="you@company.com" />
+                {errorText("email")}
+              </div>
+            </div>
 
-          {state.ok && (
-            <p role="status" className="text-center text-sm font-semibold text-green-600 bg-green-50 rounded-xl py-2.5">
-              Thanks! We&apos;ll be in touch within 24 hours.
-            </p>
-          )}
-        </form>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="phone" className="text-xs font-bold">Phone</label>
+                <input {...field("phone")} type="tel" autoComplete="tel" maxLength={20}
+                  className={inputClass} placeholder="+91 00000 00000" />
+                {errorText("phone")}
+              </div>
+              <div>
+                <label htmlFor="company" className="text-xs font-bold">
+                  Company <span className="font-normal text-gray-500">(optional)</span>
+                </label>
+                <input {...field("company")} type="text" autoComplete="organization" maxLength={100}
+                  className={inputClass} placeholder="Company name" />
+                {errorText("company")}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="service" className="text-xs font-bold">Service Interested In</label>
+              <select {...field("service")} className={`${inputClass} text-gray-700`}>
+                <option value="">Not sure yet</option>
+                {site.services.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+              {errorText("service")}
+            </div>
+
+            <div>
+              <label htmlFor="message" className="text-xs font-bold">
+                Message <span className="font-normal text-gray-500">(optional)</span>
+              </label>
+              <textarea {...field("message")} rows={3} maxLength={2000} className={inputClass}
+                placeholder="Tell us about your campaign — locations, duration, budget..." />
+              {errorText("message")}
+            </div>
+
+            {/* Honeypot: hidden from people and screen readers. Bots fill it in. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+              <label htmlFor="hp_extra">Leave this empty</label>
+              <input id="hp_extra" name="hp_extra" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            {state.message && (
+              <p role="alert" className="text-sm text-red-700 bg-red-50 rounded-xl p-3">{state.message}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={pending}
+              className="w-full bg-brand-500 text-white py-3 rounded-xl font-semibold shadow-md hover:bg-brand-600 transition-all disabled:opacity-60"
+            >
+              {pending ? "Sending…" : "Send Inquiry"}
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );

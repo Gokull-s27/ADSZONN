@@ -8,4 +8,12 @@ export const site = {
   email: "satyajit@adszonn.com",
   city: "Chennai",
   region: "Tamil Nadu",
+  services: [
+    "Billboards",
+    "Temporary Boards",
+    "Look Walkers",
+    "Direction Boards",
+    "Auto Branding",
+    "Road Show Vans",
+  ],
 };
