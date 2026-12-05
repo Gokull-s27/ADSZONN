@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { site } from "@/content/site";
+import { site, serviceTitles } from "@/content/site";
 
 // ---------- 1. Cleaning ----------
 // Removes invisible control characters. Newlines (\r\n) in a name or subject
@@ -23,7 +23,7 @@ function validate(data) {
   if (!PHONE_RE.test(data.phone)) errors.phone = "Enter a phone number with at least 7 digits.";
   if (data.company.length > 100) errors.company = "Keep this under 100 characters.";
   // Allow-list: only accept services we actually offer
-  if (data.service !== "" && !site.services.includes(data.service)) errors.service = "Choose a service from the list.";
+  if (data.service !== "" && !serviceTitles.includes(data.service)) errors.service = "Choose a service from the list.";
   if (data.message.length > 2000) errors.message = "Keep this under 2000 characters.";
   return errors;
 }

@@ -1,24 +1,22 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import { TrustMarquee } from "@/components/CustomerLogos";
 import PortfolioSection from "@/components/PortfolioSection";
 import Services from "@/components/Services";
-import StatsStrip from "@/components/StatsStrip";
 import WhyUs from "@/components/WhyUs";
 import ProcessSection from "@/components/Process";
 import CustomerLogos from "@/components/CustomerLogos";
+import FAQ from "@/components/FAQ";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import { getPortfolioItems } from "@/lib/getPortfolioItems";
 import { getCustomerLogos } from "@/lib/getCustomerLogos";
-import { site } from "@/content/site";
-import FAQ from "@/components/FAQ";
+import { site, serviceTitles } from "@/content/site";
 
 // Structured data: a machine-readable "business card" for Google and AI tools
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: site.name,
+  name: site.legalName,
   url: site.url,
   telephone: site.phone.replace(/\s/g, ""),
   email: site.email,
@@ -30,11 +28,8 @@ const jsonLd = {
     addressRegion: site.region,
     addressCountry: "IN",
   },
-  areaServed: ["Chennai", "Coimbatore", "Madurai", "Trichy", "Salem", "Vellore"].map((name) => ({
-    "@type": "City",
-    name,
-  })),
-  makesOffer: site.services.map((name) => ({
+  areaServed: site.cities.map((name) => ({ "@type": "City", name })),
+  makesOffer: serviceTitles.map((name) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name },
   })),
@@ -55,15 +50,10 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
-        <TrustMarquee logos={logos} />
-        <PortfolioSection items={portfolioItems} />
         <Services />
-        <StatsStrip />
+        <PortfolioSection items={portfolioItems} />
         <WhyUs />
         <ProcessSection />
-        <CustomerLogos logos={logos} />
-        <ContactForm />
-        
         <CustomerLogos logos={logos} />
         <FAQ />
         <ContactForm />

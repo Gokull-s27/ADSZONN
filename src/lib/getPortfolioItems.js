@@ -1,15 +1,6 @@
 import fs from "fs";
 import path from "path";
-
-// Folder name (inside public/assets/portfolio/) -> label shown on the site
-const CATEGORY_FOLDERS = {
-  billboard: "Billboard",
-  "temporary-boards": "Temporary Boards",
-  "look-walkers": "Look Walkers",
-  "direction-boards": "Direction Boards",
-  "auto-branding": "Auto Branding",
-  "roadshow-vans": "Road Show Vans",
-};
+import { site } from "@/content/site";
 
 const IMAGE_EXT = /\.(png|jpe?g|webp|avif)$/i;
 
@@ -22,8 +13,8 @@ function toTitleCase(str) {
 
 // "01-omr-hoarding--chennai.jpg" -> { order: 1, title: "Omr Hoarding", location: "Chennai" }
 function parseFilename(filename) {
-  const base = filename.replace(/\.[^.]+$/, "");          // remove .jpg
-  const match = base.match(/^(\d+)-(.*)$/);               // optional "01-" at the start
+  const base = filename.replace(/\.[^.]+$/, ""); // remove .jpg
+  const match = base.match(/^(\d+)-(.*)$/); // optional "01-" at the start
   const order = match ? Number(match[1]) : 999;
   const rest = match ? match[2] : base;
   const [titlePart, locationPart] = rest.split("--");
@@ -34,11 +25,12 @@ function parseFilename(filename) {
   };
 }
 
+// Reads public/assets/portfolio/<service folder>/ for every service in site.js
 export function getPortfolioItems() {
   const baseDir = path.join(process.cwd(), "public", "assets", "portfolio");
   const items = [];
 
-  for (const [folder, categoryLabel] of Object.entries(CATEGORY_FOLDERS)) {
+  for (const { folder, title: category } of site.services) {
     const dirPath = path.join(baseDir, folder);
     if (!fs.existsSync(dirPath)) continue;
 
@@ -48,11 +40,11 @@ export function getPortfolioItems() {
       items.push({
         order,
         title,
-        sub: location ? `${location} • ${categoryLabel}` : categoryLabel,
-        category: categoryLabel,
+        sub: location ? `${location} • ${category}` : category,
+        category,
         image: `${folder}/${file}`,
         // Description for Google, AI and screen readers
-        alt: `${title}${location ? `, ${location}` : ""}, ${categoryLabel} by Adszonn`,
+        alt: `${title}${location ? `, ${location}` : ""}, ${category} by ${site.name}`,
       });
     }
   }

@@ -3,17 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import roadshowNiches from "../data/roadshowNiches.json";
 import Reveal from "./Reveal";
+import { site } from "@/content/site";
 
-// Filter buttons. Each must match a category label in src/lib/getPortfolioItems.js
-const CATEGORIES = [
-  "All",
-  "Billboard",
-  "Temporary Boards",
-  "Look Walkers",
-  "Direction Boards",
-  "Auto Branding",
-  "Road Show Vans",
-];
+// Filter buttons come from the services list in site.js
+const CATEGORIES = ["All", ...site.services.map((s) => s.title)];
 
 // Shows the photo, or a plain placeholder box if the file fails to load
 function PortfolioImage({ image, category, alt, className }) {

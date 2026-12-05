@@ -1,4 +1,4 @@
-import services from "../data/services.json";
+import { site } from "@/content/site";
 import Reveal from "./Reveal";
 
 const ICONS = {
@@ -17,53 +17,34 @@ export default function Services() {
       <div className="max-w-7xl mx-auto">
         <Reveal>
           <span className="text-xs font-bold tracking-[0.2em] text-[#D35A27]">— WHAT WE DO</span>
-          <h2 className="font-display font-black text-3xl md:text-5xl mt-3">
-            Outdoor Advertising Solutions
-          </h2>
+          <h2 className="font-display font-black text-3xl md:text-5xl mt-3">Outdoor Advertising Services</h2>
           <p className="text-gray-400 mt-4 max-w-2xl">
-            Six powerful ways to get your brand seen by millions — on streets, highways, and
-            everywhere in between.
+            {site.services.length} outdoor formats. Mix them in one campaign and we handle the sites,
+            printing and installation.
           </p>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
-          {services.map((s, i) => (
+          {site.services.map((s, i) => (
             <Reveal key={s.title} delay={i * 80}>
-              <div className="group bg-white text-ink-950 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full">
-                <div className="relative h-24 bg-gradient-to-br from-ink-900 to-ink-950 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-white/10 font-black text-5xl transition-transform duration-700 group-hover:scale-110">
-                    0{i + 1}
-                  </div>
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d={ICONS[s.icon]} />
-                    </svg>
-                  </div>
+              <div id={s.folder} className="bg-white text-ink-950 rounded-2xl p-6 h-full">
+                <div className="w-10 h-10 rounded-full bg-[#B4471C] flex items-center justify-center">
+                  <svg aria-hidden="true" className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d={ICONS[s.icon]} />
+                  </svg>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-bold text-base">{s.title}</h3>
-                  <p className="text-gray-500 text-[13px] mt-1.5 leading-snug">{s.desc}</p>
-                  <ul className="mt-3 flex flex-col gap-1">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="flex items-center gap-1.5 text-[13px] text-gray-600">
-                        <svg className="w-3 h-3 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                          <path
-                            fillRule="evenodd"
-                            d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-3-3a1 1 0 111.4-1.4L8.3 11.6l6.3-6.3a1 1 0 011.4 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#contact"
-                    className="group/link inline-flex items-center gap-1 mt-3 text-sm font-semibold text-brand-500 hover:text-brand-600"
-                  >
-                    Enquire Now
-                    <span className="transition-transform group-hover/link:translate-x-1">↗</span>
-                  </a>
-                </div>
+                <h3 className="font-bold text-lg mt-4">{s.title}</h3>
+                <p className="text-gray-600 text-sm mt-1.5 leading-relaxed">{s.desc}</p>
+                <ul className="mt-4 flex flex-col gap-1.5">
+                  {s.bullets.map((b) => (
+                    <li key={b} className="flex items-center gap-2 text-sm text-gray-600">
+                      <span aria-hidden="true" className="text-[#B4471C]">–</span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <a href="#contact" className="inline-flex mt-4 text-sm font-semibold text-[#B4471C] hover:underline underline-offset-4">
+                  Enquire about {s.title.toLowerCase()}
+                </a>
               </div>
             </Reveal>
           ))}

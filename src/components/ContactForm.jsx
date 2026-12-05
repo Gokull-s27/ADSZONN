@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitEnquiry } from "@/app/actions";
-import { site } from "@/content/site";
+import { site, telHref, mailHref } from "@/content/site";
 
 const inputClass =
   "w-full mt-1.5 px-4 py-3 rounded-xl bg-gray-100 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-600";
@@ -48,7 +48,7 @@ export default function ContactForm() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </div>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-gray-300 hover:text-white">
+              <a href={telHref} className="text-gray-300 hover:text-white">
                 {site.phone}
               </a>
             </div>
@@ -59,7 +59,7 @@ export default function ContactForm() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <a href={`mailto:${site.email}`} className="text-gray-300 hover:text-white">
+              <a href={mailHref} className="text-gray-300 hover:text-white">
                 {site.email}
               </a>
             </div>
@@ -78,7 +78,7 @@ export default function ContactForm() {
           </div>
 
           <div className="mt-8 bg-ink-900 rounded-2xl px-6 py-4 text-sm text-gray-400">
-            Serving across Tamil Nadu — Chennai, Coimbatore, Madurai, Trichy, Salem, and 10+ more cities.
+            Serving {site.cities.join(", ")} and other towns across {site.region}.
           </div>
         </div>
 
@@ -133,7 +133,7 @@ export default function ContactForm() {
               <select {...field("service")} className={`${inputClass} text-gray-700`}>
                 <option value="">Not sure yet</option>
                 {site.services.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s.title} value={s.title}>{s.title}</option>
                 ))}
               </select>
               {errorText("service")}
