@@ -4,30 +4,32 @@
   --font-sans: var(--font-jakarta), sans-serif;
   --font-display: var(--font-playfair), serif;
 
-  --color-ink-950: #0B0C10;
-  --color-ink-900: #12131C;
+  /* Dark backgrounds */
+  --color-ink-950: #0b0c10;
+  --color-ink-900: #12131c;
   --color-ink-deep: #050508;
 
-  --color-brand-400: #FF7A00;
-  --color-brand-500: #F26522;
-  --color-brand-600: #E65C00;
+  /* Light background */
+  --color-cream: #f4f1ea;
 
-  --color-cream: #F4F1EA;
+  /* One orange scale for the whole site
+     400 = text/icons on dark   500 = small labels on dark
+     600 = buttons and text on cream   700 = button hover */
+  --color-brand-400: #e8743f;
+  --color-brand-500: #d35a27;
+  --color-brand-600: #b4471c;
+  --color-brand-700: #963a16;
 
+  /* Animations */
   --animate-marquee: marquee 28s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
   --animate-fade-up: fadeUp 0.7s ease-out forwards;
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
-  --animate-scale-in: scaleIn 0.3s ease-out forwards;
 }
 
+/* Scrolling logo strip: moves left by half its width (one full copy), then loops */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
 }
 @keyframes fadeUp {
   0% { opacity: 0; transform: translateY(24px); }
@@ -37,19 +39,23 @@
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
-@keyframes scaleIn {
-  0% { opacity: 0; transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1); }
-}
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* section titles aren't hidden under the fixed menu */
 }
 
 body {
-  background: #0b0c10;
+  background: var(--color-ink-950);
 }
 
+/* Visible outline when using the keyboard (Tab) */
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 3px;
+}
+
+/* Hide scrollbars on horizontal scroll areas */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -58,15 +64,21 @@ body {
   scrollbar-width: none;
 }
 
-.glow-btn {
-  box-shadow: 0px 4px 20px rgba(242, 101, 34, 0.4);
+/* Pause the scrolling strip when the mouse is over it */
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
+/* Respect people who turned off animations in their device settings */
 @media (prefers-reduced-motion: reduce) {
-  .animate-float,
+  html { scroll-behavior: auto; }
   .animate-marquee,
   .animate-fade-up,
   .animate-fade-in {
     animation: none !important;
+  }
+  .animate-fade-up,
+  .animate-fade-in {
+    opacity: 1 !important;
   }
 }
